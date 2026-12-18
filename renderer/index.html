@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Prism</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="shell">
+    <div id="pill" class="drag">
+      <div id="status-dot"></div>
+
+      <div id="model-select" class="no-drag">
+        <button id="model-btn">
+          <span id="model-label">Claude</span>
+          <span id="model-caret">▾</span>
+        </button>
+        <div id="model-menu">
+          <!-- populated by renderer.js -->
+        </div>
+      </div>
+
+      <span id="pill-hint" class="no-drag">⌃\</span>
+      <button id="screenshot-btn" class="no-drag" title="Screenshot to chat (Ctrl+Shift+S)">📷</button>
+      <button id="close-btn" class="no-drag" title="Quit">✕</button>
+    </div>
+
+    <div id="toast"></div>
+
+    <div id="panel">
+      <div id="webview-container"></div>
+    </div>
+
+    <div id="menu-backdrop"></div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

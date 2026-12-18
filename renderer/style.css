@@ -1,0 +1,306 @@
+:root {
+  --bg-glass: rgba(14, 14, 17, 0.72);
+  --bg-panel: rgba(17, 17, 20, 0.92);
+  --border: rgba(255, 255, 255, 0.09);
+  --text: #EDEDF0;
+  --text-muted: #8C8C96;
+  --accent: #6E8AFF;
+  --accent-dim: rgba(110, 138, 255, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---- Pill bar ---- */
+#pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.04);
+  cursor: default;
+  /* Dragging is handled manually in JS (see renderer.js) rather than via
+     -webkit-app-region: drag — that native mechanism conflicts with the
+     dynamic click-through (setIgnoreMouseEvents) this window also uses. */
+  position: relative;
+  z-index: 60;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+#status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 var(--accent-dim);
+  animation: pulse 2.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 var(--accent-dim); }
+  70%  { box-shadow: 0 0 0 6px rgba(110, 138, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(110, 138, 255, 0); }
+}
+
+/* ---- Model dropdown ---- */
+#model-select {
+  position: relative;
+  flex: 1;
+  -webkit-app-region: no-drag;
+}
+
+#model-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+
+#model-caret {
+  font-size: 9px;
+  color: var(--text-muted);
+  transition: transform 120ms ease;
+}
+
+#model-select.open #model-caret {
+  transform: rotate(180deg);
+}
+
+#model-menu {
+  position: absolute;
+  top: 32px;
+  left: -14px;
+  min-width: 170px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 100;
+}
+
+#model-select.open #model-menu {
+  display: flex;
+}
+
+.model-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.model-option:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+.model-option.active {
+  background: rgba(110, 138, 255, 0.14);
+}
+
+.model-option-label {
+  flex: 1;
+}
+
+.model-logout-icon {
+  font-size: 12px;
+  color: var(--text-muted);
+  opacity: 0;
+  padding: 2px 4px;
+  border-radius: 5px;
+  transition: opacity 100ms ease, color 100ms ease, background 100ms ease;
+}
+
+.model-option:hover .model-logout-icon {
+  opacity: 0.7;
+}
+
+.model-logout-icon:hover {
+  opacity: 1 !important;
+  color: #ff8a8a;
+  background: rgba(255, 120, 120, 0.12);
+}
+
+.model-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+#logout-all-row {
+  margin-top: 4px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  padding-bottom: 6px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+#logout-all-row:hover {
+  color: #ff8a8a;
+  background: rgba(255, 120, 120, 0.08);
+}
+
+#pill-hint {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 6px;
+  -webkit-app-region: no-drag;
+}
+
+#screenshot-btn {
+  -webkit-app-region: no-drag;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 2px;
+  line-height: 1;
+  filter: grayscale(1) brightness(1.6);
+  opacity: 0.85;
+}
+#screenshot-btn:hover { opacity: 1; }
+
+#close-btn {
+  -webkit-app-region: no-drag;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 2px;
+  line-height: 1;
+}
+#close-btn:hover { color: var(--text); }
+
+/* ---- Expandable panel ---- */
+#panel {
+  width: calc(100% - 16px);
+  height: 0;
+  margin-top: 8px;
+  border-radius: 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  opacity: 0;
+  transition: height 180ms ease, opacity 160ms ease;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+}
+
+#panel.open {
+  height: calc(100% - 64px);
+  opacity: 1;
+}
+
+#toast {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+  z-index: 70;
+  white-space: nowrap;
+}
+
+#toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: transparent;
+  display: none;
+}
+
+#menu-backdrop.visible {
+  display: block;
+}
+
+#webview-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.ai-webview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: none;
+  z-index: 1;
+}
+
+.ai-webview.active {
+  display: flex;
+}
